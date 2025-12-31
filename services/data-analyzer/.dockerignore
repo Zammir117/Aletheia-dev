@@ -1,0 +1,10 @@
+__pycache__
+*.pyc
+.git
+.venv
+.idea
+# Ignorar datos locales y modelos descargados (se bajan en runtime)
+data/
+models/
+# Ignorar resultados locales
+src/aletheia_results.csv

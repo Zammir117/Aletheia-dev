@@ -1,0 +1,40 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: ingester-job
+  namespace: app-processing
+  labels:
+    app: ingester
+
+spec:
+  ttlSecondsAfterFinished: 300
+  template:
+    metadata:
+      labels:
+        app: ingester
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: ingester
+        image: aletheia-ingester:local
+        imagePullPolicy: Never
+        ports:
+          - containerPort: 4040
+        env:
+        - name: MINIO_ENDPOINT
+          value: "http://minio.minio-tenant.svc.cluster.local" 
+        - name: MINIO_ACCESS_KEY
+          value: "minioadmin"
+        - name: MINIO_SECRET_KEY
+          value: "minioadmin"
+        - name: APP_LIMIT
+          value: "2000"
+        - name: SPARK_MASTER
+          value: "local[4]"
+        resources:
+          requests:
+            memory: "1Gi"
+            cpu: "1"
+          limits:
+            memory: "3Gi"
+            cpu: "4"

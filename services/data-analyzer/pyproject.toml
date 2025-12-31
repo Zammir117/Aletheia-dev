@@ -1,0 +1,34 @@
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[project]
+name = "aletheia-analyzer"
+version = "0.1.0"
+description = "Analizador de sentimiento optimizado para mercados financieros"
+authors = [ ]
+requires-python = ">=3.11"
+
+dependencies = [
+    "polars>=1.36.1",
+    "pyarrow>=22.0.0",
+    "yfinance>=1.0.0",
+    "scipy>=1.16.3",
+    "sqlalchemy>=2.0.45",
+    "psycopg2-binary>=2.9.11",
+    "python-dotenv>=1.2.1",
+    "tqdm>=4.67.1",
+    "structlog>=25.2.0",
+    "onnxruntime>=1.23.2",
+    "onnx>=1.17.0",
+    "tokenizers>=0.22.0",
+    "onnxscript>=0.1.0",
+    "minio>=7.2.20",
+    "prometheus-client>=0.23.1",
+    "numpy>=1.24.0",
+    "setuptools"
+]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cpu" }

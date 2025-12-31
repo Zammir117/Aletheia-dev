@@ -1,0 +1,6 @@
+models/roberta-onnx/
+.venv/
+.idea/
+data/raw-news
+*.pyc
+src/aletheia_results.csv

@@ -1,0 +1,65 @@
+# Servicio para el Analyzer
+apiVersion: v1
+kind: Service
+metadata:
+  name: analyzer-metrics
+  namespace: app-processing
+  labels:
+    app: analyzer
+spec:
+  clusterIP: None # Headless
+  ports:
+    - name: metrics
+      port: 8000
+      targetPort: 8000
+  selector:
+    app: analyzer # Debe coincidir con el label del Job
+---
+# Servicio para el Ingester (Spark)
+apiVersion: v1
+kind: Service
+metadata:
+  name: ingester-metrics
+  namespace: app-processing
+  labels:
+    app: ingester
+spec:
+  clusterIP: None
+  ports:
+    - name: metrics-spark
+      port: 4040
+      targetPort: 4040
+  selector:
+    app: ingester
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: analyzer-monitor
+  namespace: app-processing
+  labels:
+    release: monitoring
+spec:
+  selector:
+    matchLabels:
+      app: analyzer # Busca el Servicio que creamos arriba
+  endpoints:
+    - port: metrics
+      interval: 10s # Raspar cada 10s
+      path: /
+---
+apiVersion: monitoring.coreos.com/v1
+kind: ServiceMonitor
+metadata:
+  name: ingester-monitor
+  namespace: app-processing
+  labels:
+    release: monitoring
+spec:
+  selector:
+    matchLabels:
+      app: ingester
+  endpoints:
+    - port: metrics-spark
+      interval: 10s
+      path: /metrics/prometheus # Spark expone métricas aqui por defecto

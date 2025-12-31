@@ -1,0 +1,35 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: analyzer-job
+  namespace: app-processing
+  labels:
+    app: analyzer
+spec:
+  ttlSecondsAfterFinished: 300
+  template:
+    metadata:
+      labels:
+        app: analyzer
+    spec:
+      restartPolicy: Never
+      containers:
+      - name: analyzer
+        image: aletheia-analyzer:local
+        imagePullPolicy: Never
+        env:
+        - name: MINIO_ENDPOINT
+          value: "http://minio.minio-tenant.svc.cluster.local"
+        - name: MINIO_ACCESS_KEY
+          value: "minioadmin"
+        - name: MINIO_SECRET_KEY
+          value: "minioadmin"        
+        - name: DATABASE_URL
+          value: "postgresql://admin:password@aletheia-db-postgresql.data-infra.svc.cluster.local:5432/aletheia_db"
+        resources:
+          requests:
+            memory: "500Mi"
+            cpu: "1"
+          limits:
+            memory: "2.5Gi"
+            cpu: "2"

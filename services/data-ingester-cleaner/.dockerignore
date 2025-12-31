@@ -1,0 +1,8 @@
+.idea
+target
+spark-warc-cleaner.iml
+data-lake
+cdx_manifest.json
+build
+.gitignore
+.git

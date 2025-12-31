@@ -1,0 +1,15 @@
+[project]
+name = "data-frontend"
+version = "0.1.0"
+description = "Frontend de Aletheia"
+authors = []
+requires-python = ">=3.11"
+dependencies = [
+    "streamlit>=1.52.2",
+    "pandas>=2.3.3",
+    "SQLAlchemy>=2.0.45",
+    "psycopg2-binary>=2.9.11",
+    "plotly>=6.5.0",
+    "matplotlib>=3.9.2",
+    "python-dotenv>=1.2.1",
+]
